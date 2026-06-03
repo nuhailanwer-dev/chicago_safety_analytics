@@ -1,0 +1,61 @@
+# Crime severity ordinal scale (blueprint §3.2.3).
+# 1 = minor / quality-of-life, 5 = violent felony.
+# Primary Type strings match the City of Chicago "Primary Type" column verbatim
+# (we will upper-case at lookup time so case doesn't matter here).
+
+severity:
+  1:  # Minor / quality of life
+    - DECEPTIVE PRACTICE
+    - LIQUOR LAW VIOLATION
+    - PUBLIC PEACE VIOLATION
+    - INTERFERENCE WITH PUBLIC OFFICER
+    - OBSCENITY
+    - GAMBLING
+    - NON-CRIMINAL
+    - NON - CRIMINAL
+    - NON-CRIMINAL (SUBJECT SPECIFIED)
+    - OTHER OFFENSE
+  2:  # Property — low impact
+    - THEFT
+    - CRIMINAL TRESPASS
+    - CRIMINAL DAMAGE
+    - MOTOR VEHICLE THEFT
+    - PROSTITUTION
+    - STALKING
+    - INTIMIDATION
+  3:  # Drug & weapons-adjacent / fraud
+    - NARCOTICS
+    - OTHER NARCOTIC VIOLATION
+    - WEAPONS VIOLATION
+    - CONCEALED CARRY LICENSE VIOLATION
+    - BURGLARY
+    - ROBBERY
+    - OFFENSE INVOLVING CHILDREN
+  4:  # Serious assault / arson
+    - ASSAULT
+    - BATTERY
+    - ARSON
+    - KIDNAPPING
+    - HUMAN TRAFFICKING
+    - PUBLIC INDECENCY
+  5:  # Violent felony
+    - HOMICIDE
+    - CRIM SEXUAL ASSAULT
+    - CRIMINAL SEXUAL ASSAULT
+    - SEX OFFENSE
+    - DOMESTIC VIOLENCE
+    - RITUALISM
+
+# Used to populate dim_crime_type.is_violent (boolean)
+violent_types:
+  - HOMICIDE
+  - ASSAULT
+  - BATTERY
+  - ROBBERY
+  - CRIM SEXUAL ASSAULT
+  - CRIMINAL SEXUAL ASSAULT
+  - SEX OFFENSE
+  - KIDNAPPING
+  - ARSON
+  - HUMAN TRAFFICKING
+  - DOMESTIC VIOLENCE

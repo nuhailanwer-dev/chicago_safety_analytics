@@ -1,0 +1,28 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Data artifacts — never commit
+data/raw/*
+data/staging/*
+data/outputs/figures/*
+data/outputs/models/*
+data/outputs/reports/*
+!data/**/.gitkeep
+!data/**/README.md
+
+# SQLite local DB
+*.sqlite
+*.sqlite-journal
+*.db
+
+# Notebook checkpoints
+.ipynb_checkpoints/

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chicago_safety"
+version = "1.0.0"
+description = "Chicago Public Safety Analytics — DW & DM pipeline (Blueprint v1.0)"
+authors = [{ name = "DW/DM Final Project" }]
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyarrow>=14.0",
+    "sqlalchemy>=2.0",
+    "psycopg2-binary>=2.9; platform_system!='Windows'",
+    "geopandas>=0.14",
+    "shapely>=2.0",
+    "pyproj>=3.6",
+    "scikit-learn>=1.3",
+    "mlxtend>=0.23",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "click>=8.1",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.1"]
+
+[project.scripts]
+chicago-safety = "chicago_safety.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "eval: model performance gate tests (require trained pipeline outputs)",
+    "integration: end-to-end pipeline tests on synthetic data",
+]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
